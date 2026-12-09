@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samksh Rajpal</title>
+<meta name="claude:search" content="A cinematic engineering portfolio told as a tour inside a computer chip. Scrolling lifts the metal lid off a 3D processor and flies the camera across its silicon die, block by block, each block a project; then animated stat tiles, a live logic analyzer that turns typed text into a UART waveform, and a full spec sheet. Black stage with iridescent silicon-wafer colours, in the style of a product launch page; a personal website and resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* VOICE a product launch for a person: huge type, black stage, confident and quiet
+   IDEA the portfolio is a chip, SR-01; scrolling lifts its lid and flies the camera across the die, one block per project
+   PICTURE a 3D package that flattens into a full-screen silicon die, drawn cell by cell, with blocks that light up
+   COLOUR black ground, Apple white and grey ink, silicon-wafer iridescence (teal, blue, violet, rose, gold) as the one accent
+   TYPE Inter Tight 800 for display, Inter for text, JetBrains Mono for bits and part numbers
+   LAYOUT one pinned stage for the tour, then a bento of numbers, the wire, a spec sheet, contact; phones stack */
+:root{color-scheme:dark;--bg:#000;--ink:#f5f5f7;--mute:#9a9aa1;--line:#232327;--card:#0f0f12;--wafer:linear-gradient(100deg,#5ee8c5,#4ea9ff 30%,#9b8cff 55%,#ff86bd 78%,#ffc86b)}
+*{box-sizing:border-box;min-width:0}
+html,body{background:#000}
+body{margin:0;color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.025em;line-height:1.04;text-wrap:balance;margin:0}
+a{color:inherit}
+.grad{background:var(--wafer);-webkit-background-clip:text;background-clip:text;color:transparent}
+.band{padding:clamp(72px,10vw,150px) max(5vw,20px)}
+.in{max-width:1180px;margin:0 auto}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:#f5f5f7;color:#000;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:#f5f5f7;box-shadow:inset 0 0 0 1.5px #48484e}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #4ea9ff;outline-offset:3px}
+.rv{transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.rv.pre{opacity:0;transform:translateY(40px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;background:rgba(0,0,0,.62);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .in{display:flex;align-items:center;gap:24px;min-height:48px;padding:0 max(5vw,20px);max-width:none}
+nav b{font:700 17px "Inter Tight",sans-serif;margin-right:auto;letter-spacing:-.01em}
+nav a{text-decoration:none;font-size:13.5px;color:#d2d2d7;padding:14px 0}
+nav a:hover{color:#fff}
+@media(max-width:640px){nav .in{gap:14px}nav a.h{display:none}}
+</style>
+<nav><div class="in"><b>Samksh Rajpal</b><a href="#stage">Inside</a><a class="h" href="#numbers">Numbers</a><a class="h" href="#wire">Wire</a><a href="#specs">Specs</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+#stage{position:relative;height:820vh}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 62%,#141a24 0%,#05070a 55%,#000 100%)}
+.cam{position:absolute;inset:0;display:grid;place-items:center;perspective:1700px}
+.rig{--D:min(60vmin,540px);width:var(--D);height:var(--D);position:relative;transform-style:preserve-3d;will-change:transform}
+.pkg{position:absolute;inset:0;border-radius:3.5%;background:linear-gradient(150deg,#2a2c31,#101114 60%,#1b1c20);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.pins{position:absolute;background:repeating-linear-gradient(90deg,#c9a861 0 38%,transparent 38% 100%);background-size:calc(var(--D)*.032) 100%}
+.pins.t{left:8%;right:8%;top:1.6%;height:3.6%}.pins.b{left:8%;right:8%;bottom:1.6%;height:3.6%}
+.pins.l,.pins.r{top:8%;bottom:8%;width:3.6%;background:repeating-linear-gradient(180deg,#c9a861 0 38%,transparent 38% 100%);background-size:100% calc(var(--D)*.032)}
+.pins.l{left:1.6%}.pins.r{right:1.6%}
+.diebox{position:absolute;left:14%;top:14%;width:72%;height:72%;border-radius:1.2%;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 60px rgba(78,169,255,.18)}
+.diebox canvas{width:100%;height:100%;display:block}
+.blk{position:absolute;border:1px solid rgba(255,255,255,.16);border-radius:.6%;transition:border-color .5s,box-shadow .5s,background .5s}
+.blk.act{border-color:#fff;box-shadow:0 0 0 1px #fff,0 0 calc(var(--D)*.05) rgba(120,190,255,.55);background:rgba(255,255,255,.04)}
+.blk span{position:absolute;left:5%;top:5%;font:600 calc(var(--D)*.022)/1.1 "Inter Tight",sans-serif;color:#fff;opacity:0;transition:opacity .5s;text-shadow:0 1px 8px #000}
+.rig.ov .blk span{opacity:.92}
+.lid{position:absolute;inset:8.5%;border-radius:3%;transform:translateZ(18px);background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),linear-gradient(135deg,#f1f2f4,#b3b8be 42%,#e4e6e9 56%,#8c9299);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 -6px 18px rgba(0,0,0,.25);overflow:hidden;display:grid;align-content:center;justify-items:start;padding:11%;color:#3a3d42}
+.lid::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.75) 50%,transparent 58%);animation:sheen 5s ease-in-out infinite}
+@keyframes sheen{0%,55%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.lid i{font:800 calc(var(--D)*.105)/1 "Inter Tight",sans-serif;font-style:normal;letter-spacing:-.04em;color:#2c2f34}
+.lid em{font:600 calc(var(--D)*.036)/1.5 "JetBrains Mono",monospace;font-style:normal;margin-top:4%}
+.lid u{text-decoration:none;font:600 calc(var(--D)*.03)/1.4 "JetBrains Mono",monospace;opacity:.8}
+.shadow{position:absolute;inset:6%;border-radius:6%;background:#000;filter:blur(calc(var(--D)*.06));opacity:.75;transform:translateZ(-60px) translateY(8%)}
+.herocopy{position:absolute;left:0;right:0;top:calc(48px + 7vh);text-align:center;padding:0 20px;z-index:2;pointer-events:none}
+.boot{display:inline-block;text-align:left;font:500 clamp(13px,1.75vw,22px)/1.75 "JetBrains Mono",monospace;color:#c7c7cc;padding:clamp(14px,2vw,22px) clamp(18px,2.4vw,30px);border-radius:18px;background:rgba(14,15,20,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:auto}
+.boot div{white-space:pre;clip-path:inset(0 100% 0 0);animation:type .55s steps(28,end) forwards;animation-delay:calc(var(--i)*.5s + .3s)}
+@keyframes type{to{clip-path:inset(0 0 0 0)}}
+.boot .d{color:#6e6e76}.boot .ok{color:#3ddc84;font-weight:700}.boot .br{color:#4ea9ff;font-weight:700}.boot b{color:#fff;font-weight:700}
+.boot .cur{display:inline-block;width:.6em;height:1.05em;background:#f5f5f7;vertical-align:-.15em;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.boot div{clip-path:none}}
+.hint{position:absolute;left:50%;bottom:2.2vh;z-index:2;transform:translateX(-50%);font-size:13.5px;color:#9a9aa1;text-align:center}
+.hint::after{content:"";display:block;width:1.5px;height:34px;margin:10px auto 0;background:linear-gradient(#fff,transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.caps{position:absolute;left:max(5vw,20px);top:50%;transform:translateY(-50%);width:min(400px,32vw);z-index:3}
+.cap{position:absolute;left:0;top:0;transform:translateY(-50%);opacity:0;translate:0 24px;transition:opacity .55s,translate .55s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.cap.on{opacity:1;translate:0 0;pointer-events:auto}
+.cap small{font:600 15px "Inter Tight",sans-serif}
+.cap h2{font-size:clamp(30px,3.2vw,44px);margin:10px 0 14px}
+.cap p{margin:0;color:#b8b8be;font-size:16.5px}
+.cap .st{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:20px}
+.cap .st div{font-size:13px;color:#8e8e94}.cap .st b{display:block;font:700 26px/1.1 "Inter Tight",sans-serif;color:#fff;white-space:nowrap;letter-spacing:-.02em}
+.tagwip{display:inline-block;margin-left:8px;font:600 12px Inter,sans-serif;padding:2px 9px;border-radius:99px;background:rgba(255,200,107,.16);color:#ffc86b;vertical-align:2px}
+.scrim{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.8) 32%,rgba(0,0,0,0) 58%)}.scrim.on{opacity:1}
+.rail{position:absolute;left:max(5vw,20px);right:max(5vw,20px);bottom:22px;height:2px;background:rgba(255,255,255,.1);border-radius:2px;z-index:3}
+.rail i{display:block;height:100%;width:0;background:var(--wafer);border-radius:2px}
+@media(max-width:900px){.scrim{display:none}.caps{left:20px;right:20px;width:auto;top:auto;bottom:48px;transform:none}.cap{top:auto;bottom:0;transform:none;background:rgba(10,10,14,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:18px 18px 20px;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}.cap h2{font-size:25px;margin:6px 0 8px}.cap p{font-size:15px}.cap .st b{font-size:20px}.cap .st{margin-top:12px;gap:8px 18px}}
+.rm #stage{height:100svh}
+</style>
+<section id="stage" aria-label="A tour inside the chip">
+ <div class="sticky" id="sticky">
+  <div class="herocopy" id="herocopy"><h1 class="boot" aria-label="Samksh Rajpal, Electrical and Computer Engineering at NYU Tandon, class of 2028">
+<div style="--i:0"><span class="d">$</span> screen /dev/ttyUSB0 115200</div>
+<div style="--i:1"> <span class="ok">*</span> Checking 3V3 rail ...       <span class="br">[</span> <span class="ok">ok</span> <span class="br">]</span></div>
+<div style="--i:2"> <span class="ok">*</span> Loading <b>samksh_rajpal</b> ...   <span class="br">[</span> <span class="ok">ok</span> <span class="br">]</span></div>
+<div style="--i:3"> <span class="ok">*</span> Mounting NYU Tandon ECE ... <span class="br">[</span> <span class="ok">ok</span> <span class="br">]</span></div>
+<div style="--i:4"> <span class="ok">*</span> Starting cpu pcb maglev ... <span class="br">[</span> <span class="ok">ok</span> <span class="br">]</span></div>
+<div style="--i:5"><span class="grad">ready.</span> scroll to go inside<span class="cur"></span></div>
+</h1></div>
+  <div class="cam"><div class="rig" id="rig">
+   <div class="shadow"></div>
+   <div class="pkg"></div><div class="pins t"></div><div class="pins b"></div><div class="pins l"></div><div class="pins r"></div>
+   <div class="diebox" id="diebox"><canvas id="die" aria-hidden="true"></canvas></div>
+   <div class="lid" id="lid"><i>SR-01</i><em>SAMKSH RAJPAL</em><u>RV32I CORE</u><u>NYU TANDON 2028</u></div>
+  </div></div>
+  <div class="hint" id="hint" aria-hidden="true"></div>
+  <div class="scrim" id="scrim"></div><div class="caps" id="caps"></div>
+  <div class="rail"><i id="railfill"></i></div>
+ </div>
+</section>
+
+<style>
+.head{max-width:820px;margin-bottom:56px}
+.head h2{font-size:clamp(40px,6vw,76px);font-weight:800}
+.head p{color:var(--mute);font-size:clamp(18px,1.8vw,21px);margin:18px 0 0;max-width:52ch}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.tile{background:var(--card);border-radius:28px;padding:30px 30px 28px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);display:flex;flex-direction:column;min-height:300px}
+.s2{grid-column:span 2}.s3{grid-column:span 3}
+.tile .big{font:800 clamp(46px,5.6vw,84px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.tile p{margin:12px 0 0;color:var(--mute);font-size:16px;max-width:34ch}
+.tile .vis{margin-top:auto;padding-top:22px}
+.sq{height:70px;overflow:hidden;position:relative}
+.sq svg{position:absolute;left:0;top:0;height:70px;width:200%;animation:slide 3.2s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.ring{width:150px;height:150px;margin-left:auto}
+.ring circle{fill:none;stroke-width:12}
+.ring .p{stroke:url(#wg);stroke-linecap:round;stroke-dasharray:408;stroke-dashoffset:408;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.7,.2,1);transform:rotate(-90deg);transform-origin:center}
+.tile.seen .ring .p{stroke-dashoffset:0}
+.dots{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px}
+.dots i{aspect-ratio:1;border-radius:50%;background:#5ee8c5;opacity:.25;transition:opacity .4s}
+.tile.seen .dots i{opacity:1}.dots i.x{background:#ffc86b}
+.meter{height:12px;border-radius:9px;background:#26262b;overflow:hidden}.meter i{display:block;height:100%;width:0;border-radius:9px;background:var(--wafer);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.bars{display:grid;gap:12px;font-size:14px;color:var(--mute)}
+.bars div{display:grid;grid-template-columns:4.5em minmax(0,1fr);align-items:center;gap:10px}
+.db{position:relative;height:60px}
+.db .tr{position:absolute;left:0;right:0;top:28px;height:3px;background:#26262b;border-radius:2px}
+.db .seg{position:absolute;top:28px;height:3px;background:var(--wafer);left:46.7%;width:0;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.tile.seen .db .seg{width:33.3%}
+.db b{position:absolute;top:0;transform:translateX(-50%);font:600 14px Inter,sans-serif;color:#c7c7cc;white-space:nowrap}
+.db em{position:absolute;top:21px;width:17px;height:17px;border-radius:50%;transform:translateX(-50%);background:#3a3a40}
+.db em.g{background:#ffc86b}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.s2,.s3{grid-column:span 2}.tile{min-height:0}}
+</style>
+<section class="band" id="numbers"><div class="in">
+ <div class="head rv"><h2>The numbers behind the die.</h2><p>Every block on the chip came from real work, and real work leaves measurements.</p></div>
+ <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#5ee8c5"/><stop offset=".5" stop-color="#9b8cff"/><stop offset="1" stop-color="#ffc86b"/></linearGradient></defs></svg>
+ <div class="bento">
+  <div class="tile s3 rv"><div class="big grad"><span class="num" data-to="78.28" data-d="2">78.28</span> MHz</div><p>Maximum clock of my RV32I core on an iCE40 FPGA, from Yosys and nextpnr timing analysis.</p><div class="vis sq"><svg viewBox="0 0 800 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 58H25V12H75V58H125V12H175V58H225V12H275V58H325V12H375V58H425V12H475V58H525V12H575V58H625V12H675V58H725V12H775V58H800" fill="none" stroke="url(#wg)" stroke-width="3"/></svg></div></div>
+  <div class="tile s3 rv" style="flex-direction:row;gap:20px;align-items:center"><div><div class="big"><span class="num" data-to="100">100</span>%</div><p>Functional coverage, including cross coverage, over <span class="num" data-to="20000" data-c="1">20,000</span> random transactions after closing a hole the first run missed.</p></div><svg class="ring" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="65" stroke="#26262b"/><circle class="p" cx="75" cy="75" r="65"/></svg></div>
+  <div class="tile s2 rv"><div class="big">40<span style="color:#56565c">/42</span></div><p>Official riscv-tests rv32ui passing. Both misses trace to design choices, not bugs.</p><div class="vis dots" id="dots"></div></div>
+  <div class="tile s2 rv"><div class="big"><span class="num" data-to="632">632</span> <span style="font-size:.45em;color:var(--mute)">LUTs</span></div><p>About 8% of the iCE40 HX8K's 7,680 logic cells for a full RV32I processor.</p><div class="vis"><div class="meter"><i data-w="8.2%"></i></div></div></div>
+  <div class="tile s2 rv"><div class="big grad">58–64%</div><p>Lower API cost from LLM Cost Autopilot across 300-request load tests, with quality held at 4.6/5.</p><div class="vis bars"><div><span>Before</span><div class="meter"><i data-w="100%"></i></div></div><div><span>After</span><div class="meter"><i data-w="39%"></i></div></div></div></div>
+  <div class="tile s3 rv"><div class="big">46.7% <span style="color:#56565c">to</span> <span class="grad">80%</span></div><p>ClaimPilot's decision accuracy after trace-driven debugging of confidence calibration and duplicate cost lines.</p><div class="vis db"><div class="tr"></div><div class="seg"></div><em style="left:46.7%"></em><em class="g" style="left:80%"></em><b style="left:46.7%">46.7%</b><b style="left:80%">80%</b></div></div>
+  <div class="tile s3 rv"><div class="big">0</div><p>Unsafe auto-approvals in ClaimPilot. Prices, thresholds and escalation live in deterministic code, and every citation is checked against its source.</p><div class="vis" style="display:flex;gap:28px;flex-wrap:wrap"><div><div class="big" style="font-size:44px">5</div><p style="margin-top:4px">agents on one state graph</p></div><div><div class="big" style="font-size:44px">20–30</div><p style="margin-top:4px">people on each campus tour I lead</p></div></div></div>
+ </div>
+</div></section>
+
+<style>
+.wire{background:linear-gradient(#000,#07090d 30%,#07090d 70%,#000)}
+.wire .head h2{font-size:clamp(38px,4.6vw,60px)}
+.wgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.8fr);gap:48px;align-items:center}
+.wire label{display:block;font-size:14px;color:var(--mute);margin:28px 0 8px}
+.wire input{width:100%;min-height:56px;font:500 19px "JetBrains Mono",monospace;background:#111116;color:#fff;border:0;box-shadow:inset 0 0 0 1.5px #2c2c33;border-radius:16px;padding:0 18px}
+.wst{display:flex;gap:30px;flex-wrap:wrap;margin-top:24px}
+.wst div{font-size:13px;color:var(--mute)}.wst b{display:block;font:700 28px "Inter Tight",sans-serif;color:#fff;white-space:nowrap}
+.screen{border-radius:28px;background:#050507;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 40px 120px rgba(78,169,255,.08);padding:22px 0;overflow-x:auto}
+.screen svg{display:block;height:220px}
+@media(max-width:900px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band wire" id="wire"><div class="in wgrid">
+ <div class="rv"><div class="head" style="margin:0"><h2>Type something. Watch it become voltage.</h2><p>This is how my STM32 boards talk: UART at 115200 baud, 8 data bits, no parity, one stop bit, least significant bit first.</p></div>
+  <label for="msg">Message on the TX line</label><input id="msg" maxlength="16" value="HELLO, I'M SAM" autocomplete="off" spellcheck="false">
+  <div class="wst"><div><b id="s-bytes">14</b>bytes</div><div><b id="s-bits">140</b>bits on the wire</div><div><b id="s-time">1215.3 µs</b>to send</div></div></div>
+ <div class="screen rv" id="screen"><svg id="wave" role="img" aria-label="UART waveform of the typed message"></svg></div>
+</div></section>
+
+<style>
+.spec{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px 48px;padding:40px 0}
+.spec h3{font-size:26px}.spec .when{color:var(--mute);font-size:15px;margin-top:8px}
+.spec .role{font-weight:600;margin:0 0 4px}.spec .stack{color:var(--mute);font-size:15px;margin:0 0 12px}
+.spec ul{margin:0;padding-left:20px;color:#d2d2d7}.spec li{margin:7px 0}
+.spec a{color:#4ea9ff;text-decoration:none;font-weight:600;display:inline-block;margin-top:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}.pills span{padding:7px 14px;border-radius:99px;background:#15151a;font-size:15px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.grp{font-size:14px;color:var(--mute);margin-top:4px}
+@media(max-width:760px){.spec{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
+<section class="band" id="specs"><div class="in">
+ <div class="head rv"><h2>Tech specs.</h2><p>The full resume, every block in detail.</p></div>
+ <div id="speclist"></div>
+</div></section>
+
+<style>
+.contact{text-align:center;background:radial-gradient(ellipse 60% 60% at 50% 100%,#10151e,#000 70%)}
+.contact h2{font-size:clamp(56px,11vw,150px);font-weight:800}
+.contact .mail{display:block;margin:28px auto 8px;font:700 clamp(24px,4.4vw,52px) "Inter Tight",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.contact p{color:var(--mute);max-width:46ch;margin:18px auto 0}
+.contact .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+#copied{min-height:22px;margin-top:14px;font-size:14px;color:#5ee8c5}
+footer{border-top:1px solid var(--line);color:#6e6e73;font-size:13px;padding:22px max(5vw,20px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="band contact" id="contact"><div class="in rv">
+ <h2>Say hello.</h2>
+ <p>I'm looking for Summer 2027 internships in hardware design, verification, validation and embedded systems, and for research in New York.</p>
+ <span class="mail grad">sr7362@nyu.edu</span>
+ <div class="row"><button class="btn" id="copy" type="button">Copy email</button><a class="btn ghost" href="mailto:sr7362@nyu.edu">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/samkshrajpal">LinkedIn</a><a class="btn ghost" href="https://github.com/samksh67">GitHub</a></div>
+ <div id="copied" aria-live="polite"></div>
+</div></section>
+<footer><span>Samksh Rajpal, New York, NY</span><span>SR-01 rev A. Die, waveforms and package drawn in code.</span></footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (RM) document.documentElement.classList.add('rm');
+
+const B = [
+ {k:'cpu', x:.06, y:.06, w:.45, h:.46, type:'logic', label:'RV32I core', tag:'RV32I core', h2:'A RISC-V processor, from the spec to an FPGA.', p:'Single-cycle RV32I in Verilog with the register file, ALU, decoder and control unit as testable modules. A SystemVerilog testbench with its own reference model reached 100% functional coverage.', st:[['78.28 MHz','max clock'],['632','LUTs'],['40/42','rv32ui tests']]},
+ {k:'proto', x:.55, y:.06, w:.39, h:.23, type:'logic', label:'Protocol engine', tag:'Protocol engine', wip:1, h2:'A chip that learns new protocols after it is made.', p:'My entry for the Jane Street ASIC competition: a reprogrammable I/O processor that bit-bangs UART, SPI and I2C in firmware, aimed at the IHP 130nm Tiny Tapeout shuttle.', st:[['Jan 18','2027 deadline'],['3','base protocols'],['8x4','tiles of silicon']]},
+ {k:'ai', x:.55, y:.33, w:.39, h:.19, type:'sram', label:'AI co-processors', tag:'AI co-processors', h2:'Software that makes AI cheaper and safer.', p:'LLM Cost Autopilot sends each request to the cheapest model that can handle it. ClaimPilot runs a five-agent claims pipeline and rejects any citation it cannot find in its sources.', st:[['58–64%','cost cut'],['4.6/5','quality kept'],['80%','claim accuracy']]},
+ {k:'flight', x:.06, y:.56, w:.28, h:.38, type:'logic', label:'Flight controller', tag:'Flight controller', h2:'Avionics for a student rocket.', p:'At Rogue Aerospace I designed an STM32 flight computer from schematic to PCB in Altium and wrote its C firmware: barometer, IMU and camera for altitude, apogee detection and flight logs.', st:[['STM32','in C'],['I2C, SPI','sensor buses'],['Altium','schematic to PCB']]},
+ {k:'maglev', x:.38, y:.56, w:.28, h:.38, type:'power', label:'Maglev driver', tag:'Maglev driver', h2:'Making a pod float, and leading the team that did it.', p:'On NYU Hyperloop I led the Electrical, Software and Maglev team and designed the levitation electronics: MOSFET coil drivers with a Hall-effect feedback loop holding the pod in place.', st:[['3','subsystems led'],['Hall','effect feedback'],['8 months','Jan to Aug 2026']]},
+ {k:'rom', x:.70, y:.56, w:.24, h:.38, type:'sram', label:'Memory', tag:'Memory', h2:'NYU Tandon, class of 2028.', p:'B.S. Electrical and Computer Engineering, Dean’s List in Fall 2024, Spring 2025 and Fall 2025. Digital Logic, Embedded Systems, Signals and Systems, Electronics 2.', st:[['3x','Dean’s List'],['May 2028','graduation']]},
+ {k:'io', x:.56, y:.9, w:.42, h:.09, type:'ring', label:'I/O ring', tag:'I/O ring', h2:'Every chip needs a way to talk to the world.', p:'As an NYU Admissions Ambassador I lead campus tours and run the admissions helpline, explaining engineering to people meeting it for the first time.', st:[['20–30','people per tour'],['Since','Jan 2025']]}
+];
+const FINAL = {tag:'SR-01', h2:'Seven blocks. One engineer.', p:'Keep scrolling for the numbers, a live logic analyzer and the full spec sheet.', st:[]};
+
+const scrim = $('#scrim'), rig = $('#rig'), lid = $('#lid'), copy = $('#herocopy'), hint = $('#hint'), stage = $('#stage'), rail = $('#railfill'), diebox = $('#diebox');
+diebox.insertAdjacentHTML('beforeend', B.map(b => b.type === 'ring'
+ ? `<div class="blk" data-k="io" style="inset:1.2%;border-radius:1%"><span style="left:auto;right:3%;top:auto;bottom:1.2%">I/O ring</span></div>`
+ : `<div class="blk" data-k="${b.k}" style="left:${b.x*100}%;top:${b.y*100}%;width:${b.w*100}%;height:${b.h*100}%"><span>${esc(b.label)}</span></div>`).join(''));
+const blks = [...diebox.querySelectorAll('.blk')];
+$('#caps').innerHTML = [...B, FINAL].map((b, i) => `<div class="cap" data-i="${i}"><small class="grad">${esc(b.tag)}</small>${b.wip ? '<span class="tagwip">In design</span>' : ''}<h2>${esc(b.h2)}</h2><p>${esc(b.p)}</p>${b.st.length ? `<div class="st">${b.st.map(s => `<div><b>${esc(s[0])}</b>${esc(s[1])}</div>`).join('')}</div>` : ''}</div>`).join('');
+const caps = [...document.querySelectorAll('.cap')];
+
+/* die drawing */
+const cv = $('#die'), ctx = cv.getContext('2d');
+const drawDie = () => {
+ const N = innerWidth < 700 ? 1500 : 2300; cv.width = N; cv.height = N;
+ let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+ ctx.fillStyle = '#07090c'; ctx.fillRect(0, 0, N, N);
+ const sheen = ctx.createLinearGradient(0, 0, N, N);
+ [['#5ee8c5',0],['#4ea9ff',.3],['#9b8cff',.55],['#ff86bd',.78],['#ffc86b',1]].forEach(s => sheen.addColorStop(s[1], s[0]));
+ const pal = ['#1d2a38','#23344a','#2b3350','#3a2f45','#2c4040','#3b3526'];
+ B.forEach(b => {
+  if (b.type === 'ring') return;
+  const x = b.x * N, y = b.y * N, w = b.w * N, h = b.h * N;
+  ctx.fillStyle = '#0c1117'; ctx.fillRect(x, y, w, h);
+  if (b.type === 'logic') {
+   const rh = N * .0052;
+   for (let yy = y + rh; yy < y + h - rh; yy += rh * 1.35) {
+    for (let xx = x + rh; xx < x + w - rh;) { const cw = N * (.0025 + rnd() * .009); ctx.fillStyle = pal[(rnd() * pal.length) | 0]; ctx.globalAlpha = .55 + rnd() * .45; ctx.fillRect(xx, yy, Math.min(cw, x + w - rh - xx), rh); xx += cw + N * .0008; }
+   }
+  } else if (b.type === 'sram') {
+   const c = N * .0062;
+   for (let yy = y + c; yy < y + h - c; yy += c * 1.25) for (let xx = x + c; xx < x + w - c; xx += c * 1.25) { ctx.fillStyle = (Math.floor((xx - x) / (w / 4)) % 2) ? '#2a3a58' : '#33405e'; ctx.globalAlpha = .9; ctx.fillRect(xx, yy, c, c); }
+   ctx.globalAlpha = 1; ctx.fillStyle = '#4a4060'; ctx.fillRect(x + w * .48, y + c, w * .04, h - 2 * c);
+  } else {
+   const fw = N * .006;
+   for (let xx = x + fw * 2; xx < x + w - fw * 2; xx += fw * 2.2) { ctx.fillStyle = '#7a5a2a'; ctx.globalAlpha = .85; ctx.fillRect(xx, y + h * .08, fw, h * .5); }
+   ctx.globalAlpha = 1; ctx.fillStyle = '#a88446';
+   for (let i = 0; i < 4; i++) ctx.fillRect(x + w * (.08 + i * .23), y + h * .68, w * .16, h * .22);
+  }
+  ctx.globalAlpha = 1;
+ });
+ ctx.globalAlpha = .28; ctx.lineWidth = N * .0011;
+ for (let i = 0; i < 90; i++) { ctx.strokeStyle = rnd() > .5 ? '#7d8da0' : '#a8875a'; ctx.beginPath(); if (rnd() > .5) { const yy = N * (.04 + rnd() * .84); ctx.moveTo(N * (.04 + rnd() * .3), yy); ctx.lineTo(N * (.5 + rnd() * .46), yy); } else { const xx = N * (.04 + rnd() * .92); ctx.moveTo(xx, N * (.04 + rnd() * .3)); ctx.lineTo(xx, N * (.5 + rnd() * .38)); } ctx.stroke(); }
+ ctx.globalAlpha = 1;
+ const pad = N * .022, gap = N * .033;
+ for (let t = N * .05; t < N * .95; t += gap) [[t, N * .012], [t, N - N * .012 - pad], [N * .012, t], [N - N * .012 - pad, t]].forEach(p => { ctx.fillStyle = '#b6955a'; ctx.fillRect(p[0], p[1], pad, pad); ctx.fillStyle = '#e2c68a'; ctx.fillRect(p[0] + pad * .3, p[1] + pad * .3, pad * .4, pad * .4); });
+ ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = .55; ctx.fillStyle = sheen; ctx.fillRect(0, 0, N, N);
+ ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+};
+drawDie();
+
+/* camera */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2;
+const lerp = (a, b, t) => a + (b - a) * t;
+let vw = innerWidth, vh = innerHeight, D = rig.offsetWidth, tx = 0, ty = 0, ticking = false;
+const camFor = (i, fin) => {
+ const s1 = .86 * Math.min(vw, vh) / (.72 * D);
+ if (i < 0) return fin && vw > 900 ? {S: s1 * .9, fx: .5, fy: .5, X: vw * .64, Y: vh / 2} : {S: s1, fx: .5, fy: .5, X: vw / 2, Y: vh / 2};
+ const b = B[i], dw = .72 * D * s1, wide = vw > 900;
+ const z = Math.min((wide ? .5 : .88) * vw / (b.w * dw), (wide ? .62 : .42) * vh / (b.h * dw), 3.4);
+ return {S: s1 * Math.max(z, 1), fx: b.x + b.w / 2, fy: b.y + b.h / 2, X: wide ? vw * .66 : vw / 2, Y: wide ? vh / 2 : vh * .3};
+};
+const mix = (a, b, t) => ({S: Math.exp(lerp(Math.log(a.S), Math.log(b.S), t)), fx: lerp(a.fx, b.fx, t), fy: lerp(a.fy, b.fy, t), X: lerp(a.X, b.X, t), Y: lerp(a.Y, b.Y, t)});
+const A = .13, E = .92, n = B.length, seg = (E - A) / n;
+const frame = () => {
+ ticking = false;
+ const p = RM ? A : clamp(-stage.getBoundingClientRect().top / (stage.offsetHeight - vh));
+ let cam, rx = 0, rz = 0, lidO = 0, lidZ = 18, copyO = 0, ov = false, act = -1, ci = -1;
+ if (p < A) {
+  const a = ease(p / A);
+  const hb = copy.offsetTop + copy.offsetHeight;
+  cam = mix({S: clamp((vh - hb - 110) / (D * 1.12), .45, 1), fx: .5, fy: .5, X: vw / 2, Y: hb + (vh - hb - 70) / 2}, camFor(-1), a);
+  rx = (56 + ty) * (1 - a); rz = (-30 + tx) * (1 - a); lidZ = 18 + 520 * a; lidO = clamp(1 - a * 1.5); copyO = clamp(1 - a * 2.4); ov = a > .85;
+ } else if (p < E) {
+  const q = (p - A) / seg, i = Math.min(n - 1, Math.floor(q)), t = q - i;
+  cam = mix(camFor(i - 1), camFor(i), ease(clamp(t / .42))); act = i; ci = t > .2 && t < .95 ? i : -1;
+ } else {
+  const t = ease(clamp((p - E) / (1 - E) * 1.5));
+  cam = mix(camFor(n - 1), camFor(-1, true), t); ov = t > .5; ci = t > .55 ? n : -1;
+ }
+ if (RM) { cam = camFor(-1); ov = true; ci = -1; lidO = 0; copyO = 0; }
+ const ox = (cam.fx - .5) * .72 * D, oy = (cam.fy - .5) * .72 * D;
+ rig.style.transform = `translate3d(${cam.X - vw / 2 - cam.S * ox}px,${cam.Y - vh / 2 - cam.S * oy}px,0) scale(${cam.S}) rotateX(${rx}deg) rotateZ(${rz}deg)`;
+ lid.style.opacity = lidO; lid.style.transform = `translateZ(${lidZ}px)`; lid.style.visibility = lidO > 0 ? 'visible' : 'hidden';
+ copy.style.opacity = copyO; copy.style.transform = `translateY(${(1 - copyO) * -40}px) scale(${1 - (1 - copyO) * .06})`;
+ hint.style.opacity = copyO;
+ rig.classList.toggle('ov', ov);
+ blks.forEach((el, i) => el.classList.toggle('act', i === act));
+ caps.forEach((el, i) => el.classList.toggle('on', i === ci));
+ scrim.classList.toggle('on', ci >= 0);
+ rail.style.width = (p * 100) + '%';
+};
+const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+addEventListener('scroll', req, {passive: true});
+addEventListener('resize', () => { vw = innerWidth; vh = innerHeight; D = rig.offsetWidth; req(); });
+$('#sticky').addEventListener('pointermove', e => { if (RM || scrollY > stage.offsetTop + vh * .3) return; tx = (e.clientX / vw - .5) * 16; ty = (e.clientY / vh - .5) * -12; req(); });
+frame();
+
+/* reveal and count-up */
+const dots = $('#dots'); dots.innerHTML = Array.from({length: 42}, (_, i) => `<i class="${i >= 40 ? 'x' : ''}"></i>`).join('');
+const count = el => { const to = +el.dataset.to, d = +(el.dataset.d || 0), c = el.dataset.c, t0 = performance.now(); const f = now => { const k = ease(clamp((now - t0) / 1400)); const v = to * k; el.textContent = c ? Math.round(v).toLocaleString('en-US') : v.toFixed(d); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+const io = new IntersectionObserver(es => es.forEach(e => {
+ if (!e.isIntersecting) return;
+ const el = e.target; el.classList.remove('pre'); el.classList.add('seen'); io.unobserve(el);
+ el.querySelectorAll('.meter i').forEach(m => m.style.width = m.dataset.w);
+ if (!RM) el.querySelectorAll('.num').forEach(count);
+}), {threshold: .25});
+document.querySelectorAll('.rv').forEach(el => { if (!RM && el.getBoundingClientRect().top > innerHeight) el.classList.add('pre'); io.observe(el); });
+
+/* spec sheet */
+const specs = [
+ ['RISC-V CPU core', 'Aug to Sep 2026', 'Personal project', 'Verilog, SystemVerilog, Verilator, Yosys, Alchitry Cu FPGA', ['Designed the microarchitecture and RTL for a single-cycle RV32I processor from the ISA spec: register file, ALU, decoder, control unit and byte-addressable data memory as independently testable modules.', 'Built a SystemVerilog class-based testbench with weighted-random stimulus, an independent reference model and a functional coverage model with cross coverage; found and closed a hole where mid-range shifts were never exercised, reaching 100% coverage over 20,000 transactions.', 'Built a regression flow for the official riscv-tests rv32ui suite with automatic pass/fail reporting: 40 of 42 pass, and both failures trace to design choices (Harvard memory, misaligned-access traps).', 'Synthesized with Yosys and nextpnr on an iCE40 HX8K: 78.28 MHz Fmax and 632 LUTs; root-caused synthesis-only failures that simulation missed.'], ['github.com/samksh67/riscv-cpu', 'https://github.com/samksh67/riscv-cpu']],
+ ['Protocol emulator ASIC', 'Dec 2026 to Jan 2027', 'In design, Jane Street ASIC competition', 'Verilog, cocotb, Python, Tiny Tapeout IHP 130nm flow', ['Designing a reprogrammable I/O processor that bit-bangs UART, SPI and I2C in firmware and can learn new protocols after fabrication.', 'Custom cycle-exact instruction set, a Python assembler and golden model, and cocotb tests against real bus models, through to a GDS that passes precheck.']],
+ ['LLM Cost Autopilot', 'Mar to Jun 2026', 'Personal project', 'Python, FastAPI, scikit-learn, Docker', ['Built a system that sends each AI request to the cheapest model able to handle it, cutting API costs 58 to 64% across 300-request load tests while keeping output quality at 4.6/5.', 'Found and fixed a train/test data leak that hid the classifier’s failures on complex prompts, then added automated checks that block any retrained model scoring worse on a fixed test set.'], ['github.com/samksh67', 'https://github.com/samksh67']],
+ ['ClaimPilot', 'Jun to Aug 2026', 'Personal project', 'Python, LangGraph, RAG, SQLite', ['Architected a five-agent insurance claims pipeline (policy verification via RAG, vision-based damage assessment, fraud scoring, adjudication) with human-in-the-loop escalation on a LangGraph state graph.', 'Built an evaluation harness with ground-truth labels and structured JSON tracing; trace-driven debugging raised decision accuracy from 46.7% to 80% with zero unsafe auto-approvals.', 'Kept pricing, thresholds and escalation in deterministic code and validated every citation against the source index, so invented references are rejected.'], ['github.com/samksh67', 'https://github.com/samksh67']],
+ ['Rogue Aerospace, NYU VIP', 'Aug 2026 to present', 'Electronics team', '', ['Designed an STM32 flight computer from schematic to PCB in Altium Designer and wrote its C firmware, integrating a barometer, IMU (I2C/SPI) and camera for altitude tracking, apogee detection and flight data logging.', 'Designed payload and ground-support circuits for flight and static fire testing, from requirements and component selection through PCB layout, and integrated Raspberry Pi and Arduino ground-control systems.', 'Validated commercial flight computers and altimeters against their documentation to qualify units for flight.']],
+ ['NYU Hyperloop', 'Jan to Aug 2026', 'Electrical, Software and Maglev team lead', '', ['Led the Electrical, Software and Maglev team, assigning and coordinating tasks across all three subsystems.', 'Designed and tested the maglev levitation subsystem, including MOSFET-switched coil drivers and a Hall-effect sensor feedback loop that stabilizes pod position in real time.', 'Integrated a Raspberry Pi sensor suite and bench-tested the electrical subsystem, debugging power and signal issues before system-level integration.']],
+ ['NYU Admissions', 'Jan 2025 to present', 'Admissions Ambassador', '', ['Lead 20 to 30 person campus tours for prospective students and families, with real-time Q&A.', 'Handle admissions helpline calls and direct families to the right university resources.', 'Support high-volume admissions events alongside fellow ambassadors and admissions staff.']],
+ ['Education', 'Expected May 2028', 'New York University, Tandon School of Engineering', 'B.S. Electrical and Computer Engineering', ['Dean’s List: Fall 2024, Spring 2025, Fall 2025.', 'Coursework: Digital Logic, Intro to Embedded Systems, Signals and Systems, Fundamentals of Electric Circuits, Electronics 2, Data Structures and Algorithms, Probability and Statistics.', 'Clubs: IEEE, Robotics Club, Mathematics Society, Tandon Consulting Club, Rock Climbing Club.']]
+];
+const tools = [['Languages', 'Verilog, SystemVerilog, Python, C/C++'], ['Verification', 'SystemVerilog testbenches, constrained-random, functional coverage, Verilator, Icarus Verilog, waveform debug'], ['Hardware', 'Altium Designer, FPGA bring-up, STM32, I2C/SPI, oscilloscope, soldering, sensor integration, PSpice'], ['Software and AI', 'FastAPI, scikit-learn, LangGraph, RAG, SQLite'], ['Tools', 'Git, Docker, MATLAB, Linux, Vivado'], ['Spoken', 'English, Hindi, Punjabi, German'], ['Off the clock', 'Piano, rock climbing, golf, swimming, basketball, travel']];
+$('#speclist').innerHTML = specs.map(s => `<div class="spec rv"><div><h3>${esc(s[0])}</h3><div class="when">${esc(s[1])}</div></div><div><p class="role">${esc(s[2])}</p>${s[3] ? `<p class="stack">${esc(s[3])}</p>` : ''}<ul>${s[4].map(l => `<li>${esc(l)}</li>`).join('')}</ul>${s[5] ? `<a href="${s[5][1]}">${esc(s[5][0])}</a>` : ''}</div></div>`).join('')
+ + `<div class="spec rv"><div><h3>Toolbox</h3><div class="when">Skills</div></div><div>${tools.map(t => `<div class="grp">${esc(t[0])}</div><div class="pills">${t[1].split(', ').map(x => `<span>${esc(x)}</span>`).join('')}</div>`).join('')}</div></div>`;
+document.querySelectorAll('#speclist .rv').forEach(el => { if (!RM && el.getBoundingClientRect().top > innerHeight) el.classList.add('pre'); io.observe(el); });
+
+/* wire */
+const wave = $('#wave'), screen = $('#screen'), msg = $('#msg');
+const drawWave = () => {
+ const codes = [...(msg.value || ' ')].map(c => { const k = c.charCodeAt(0); return k < 128 ? k : 63; });
+ const m = codes.length, per = 12, W = screen.clientWidth;
+ const bw = Math.max(4.5, Math.min(20, (W - 56) / (m * per + 2)));
+ const total = Math.max(W, 56 + (m * per + 2) * bw), hi = 78, lo = 138;
+ let x = 30, d = `M${x} ${hi}`, fr = '', lb = '';
+ const step = v => { d += `V${v ? hi : lo}H${x + bw}`; x += bw; };
+ step(1);
+ codes.forEach(code => {
+  const fx = x; step(0); for (let i = 0; i < 8; i++) step((code >> i) & 1); step(1);
+  const fw = x - fx, cx = fx + fw / 2, ch = String.fromCharCode(code);
+  fr += `<rect x="${fx}" y="58" width="${fw}" height="100" rx="8" fill="#0e0f14"/><rect x="${fx}" y="58" width="${bw}" height="100" fill="#ffc86b" opacity=".12"/>`;
+  lb += `<text x="${cx}" y="40" text-anchor="middle" font-size="19" fill="#fff" font-family="JetBrains Mono,monospace">${ch === ' ' ? '␣' : esc(ch)}</text><text x="${cx}" y="188" text-anchor="middle" font-size="13" fill="#7c7c84" font-family="JetBrains Mono,monospace">0x${code.toString(16).toUpperCase().padStart(2, '0')}</text>`;
+  step(1);
+ });
+ d += `V${hi}H${total - 14}`;
+ wave.setAttribute('width', total); wave.setAttribute('viewBox', `0 0 ${total} 220`);
+ wave.innerHTML = `<defs><linearGradient id="wv" x1="0" x2="1"><stop offset="0" stop-color="#5ee8c5"/><stop offset=".5" stop-color="#9b8cff"/><stop offset="1" stop-color="#ffc86b"/></linearGradient></defs>${fr}<path d="${d}" fill="none" stroke="url(#wv)" stroke-width="3" stroke-linejoin="round"/>${lb}<text x="10" y="${hi + 5}" font-size="13" fill="#5c5c63" font-family="JetBrains Mono,monospace">1</text><text x="10" y="${lo + 5}" font-size="13" fill="#5c5c63" font-family="JetBrains Mono,monospace">0</text>`;
+ $('#s-bytes').textContent = m; $('#s-bits').textContent = m * 10; $('#s-time').textContent = (m * 10 / 115200 * 1e6).toFixed(1) + ' µs';
+};
+msg.addEventListener('input', drawWave);
+const wro = new ResizeObserver(drawWave); wro.observe(screen);
+
+const copied = $('#copied');
+$('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText('sr7362@nyu.edu'); copied.textContent = 'Copied to your clipboard.'; } catch (e) { copied.textContent = 'Copy was blocked here. The address is sr7362@nyu.edu'; } });
+}
+</script>
+</body>
+</html>
